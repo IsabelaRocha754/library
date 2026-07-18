@@ -3,18 +3,21 @@ const myLibrary = [];
 const myWishlist = [];
 
 /*book obj constructor*/
-function Book(choseSection, title, author, year, read, remove, section) {
-    this.title = title;
-    this.author = author;
-    this.year = year;
-    this.read = read;
-    this.section = section;
-    this.id = crypto.randomUUID();
+class Book{
+    constructor(title, author, year, read, section){
+        this.title = title;
+        this.author = author;
+        this.year = year;
+        this.read = read;
+        this.section = section;
+        this.id = crypto.randomUUID();
+    }
 }
 
-function addBookToLibrary(choseSection, title, author, year, read, remove, section) {
+
+function addBookToLibrary(choseSection, title, author, year, read, section) {
   // take params, create a book then store it in the array
-  let book = new Book(choseSection, title, author, year, read, remove, section);
+  let book = new Book(title, author, year, read, section);
   choseSection.push(book);
   return book;
 }
@@ -80,15 +83,15 @@ function displayLibrary(choseSection) {
     })
 }
 
-const laranjaMecanica = addBookToLibrary(myLibrary, 'Laranja Mecanica', 'Anthony Burgess', 1980);
+const laranjaMecanica = addBookToLibrary(myLibrary, 'Laranja Mecanica', 'Anthony Burgess', 1980, false);
 
-const oMundoDeSofia = addBookToLibrary(myLibrary, 'O Mundo de Sofia', 'Jostein Gaarder', 1980);
+const oMundoDeSofia = addBookToLibrary(myLibrary, 'O Mundo de Sofia', 'Jostein Gaarder', 1980, false);
 
-const dune = addBookToLibrary(myLibrary, 'Dune', 'Frank Herbert', 1980);
+const dune = addBookToLibrary(myLibrary, 'Dune', 'Frank Herbert', 1980, false);
 
-const duneMesiah = addBookToLibrary(myLibrary, 'Dune Messiah', 'Frank Herbert', 1981);
+const duneMesiah = addBookToLibrary(myLibrary, 'Dune Messiah', 'Frank Herbert', 1981, false);
 
-const ei = addBookToLibrary(myWishlist, 'Ei! Tem Alguem Ai', 'Jostein Gaarner', 1980);
+const ei = addBookToLibrary(myWishlist, 'Ei! Tem Alguem Ai', 'Jostein Gaarner', 1980, false);
 
 //form to add new book
 const dialog = document.querySelector('.book-dialog');
